@@ -1,0 +1,11 @@
+services:
+  familyos:
+    build:
+      context: .
+      args:
+        # Reads VITE_GEMINI_API_KEY from your shell / .env at build time.
+        VITE_GEMINI_API_KEY: ${VITE_GEMINI_API_KEY:-}
+    container_name: familyos-ai
+    ports:
+      - "8080:80"
+    restart: unless-stopped
